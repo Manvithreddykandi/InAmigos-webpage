@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InAmigos Foundation | Spreading Smiles</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Section */
+        header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* Container */
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 2rem 0;
+        }
+
+        /* Section Headings */
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        /* About Section */
+        .about-section {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+            display: flex;
+            align-items: center; /* Vertically centers the text and photo */
+            gap: 30px; /* Adds space between the text and photo */
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            flex: 1; /* Tells the text to take up half the space */
+        }
+
+        .intro-image-container {
+            flex: 1; /* Tells the image to take up the other half */
+            text-align: center;
+        }
+
+        .intro-image-container img {
+            width: 45%;
+            max-width: 350px; /* Prevents the photo from getting too huge */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Mobile Fix: Stacks them on top of each other on small screens */
+        @media (max-width: 768px) {
+            .intro-section {
+                flex-direction: column;
+            }
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .project-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            min-width: 300px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            color: #e74c3c;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            background-color: #e74c3c;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .impact-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Call to Action */
+        .cta-section {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .social-section {
+            text-align: center;
+            min-width: 300px;
+            overflow: hidden;
+
+        }
+
+
+        .btn {
+            display: inline-block;
+            background: #2c3e50;
+            color: #fff;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1a252f;
+        }
+
+        .btn-primary {
+            background: #e74c3c;
+        }
+
+        .btn-primary:hover {
+            background: #c0392b;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #2c3e50;
+            color: white;
+            margin-top: 2rem;
+        }
+
+        /* Social Media Links */
+        .social-links a {
+            display: inline-block;
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            margin: 0.5rem;
+            border-radius: 5px;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+
+        .transparency {
+            margin-top: 2rem;
+        }
+
+        .contact-form {
+            text-align: left;
+            padding: 3rem 1rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            /* Keeps boxes inside the container */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <!-- Header Section -->
+    <header style="padding: 0; margin: 0;">
+        <img src="https://inamigosfoundation.org.in/public/storage/settings/174421468011.jpg" alt="InAmigos Foundation"
+            style="width: 100%; height: 350px; object-fit: cover; display: block;">
+    </header>
+
+    <div class="container">
+
+        <!-- About Section -->
+        <section class="about-section">
+            <div class="intro-text">
+            <h2>Who We Are</h2>
+            <p>Founded on September 23, 2020, by Mr. Govind Shukla,<strong> InAmigos Foundation </strong> is a
+                Central Government licensed, Section 8 non-profit organization based in Chhattisgarh. We believe in the
+                power of collective action to bring positive change. Backed by a strong network of professionals and
+                volunteers, we work across India to promote education, environmental sustainability, animal welfare, and
+                social inclusion. Search #InAmigos to see our daily impact!</p>
+                </div>
+
+                <div class="intro-image-container">
+                <!-- Change "intro-photo.jpg" to the name of your gallery photo! -->
+                <img src="https://inamigosfoundation.org.in/public/storage/volunteers/1738077310.png" alt="InAmigos Team and Impact">
+                <p style="margin-top: 10px; font-size: 14px; color: #555;">
+                    <strong>Mr. Govind Shukla</strong><br>
+                    Founder & CEO
+                </p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <h2>Our Projects and impacts</h2>
+        <section class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <img src="https://instagram.fwgc3-1.fna.fbcdn.net/v/t51.82787-15/623686443_18065051558267056_2073746619655700911_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&ig_cache_key=MzE4ODY2NjczMjI3MTU4MzY2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=OACCVXAor3IQ7kNvwFkhov-&_nc_oc=AdpOX0wuCP3Xibr4QYQZkTKHfVlpvfiQxduuNGPsoC2toW3IuFUgkOYUYR5Q28Lk3hmGG5nIYiTHugXfmp3UWMm1&_nc_ad=z-m&_nc_cid=2034&_nc_zt=23&_nc_ht=instagram.fwgc3-1.fna&_nc_gid=aG4ShjU1hKvIYykhAuJAaQ&_nc_ss=7a22e&oh=00_Af50a-PrRUghMFSMrPXx1Nr7dHUxWds_vjS3UN04H3iLEA&oe=6A177604"
+                    alt="Project Bachpanshala" style="display: block;">
+                <div class="project-content">
+                    <h3>Project BACHPANSHALA</h3>
+                    <p><strong>Impact:</strong> Accessible education and digital literacy.</p>
+                    <p>Bridging the education gap by providing underprivileged children with school support, basic
+                        digital literacy, and essential life skills.</p>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <img src="https://instagram.fwgc3-1.fna.fbcdn.net/v/t51.82787-15/651665123_18099942835745692_74407695911806656_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ig_cache_key=MjM5MDA5Nzg4NDg2MDQ0NTQxNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTYwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=C5HI_ITbvxYQ7kNvwG5nF3O&_nc_oc=AdqQhaHoGpN0DqNoot83II2gAz6Y3dWGv7Y61b2EEWGrDZHDtgD7m-7seNsE_smr3QIunAspSMmw3u5CSZSt35io&_nc_ad=z-m&_nc_cid=2034&_nc_zt=23&_nc_ht=instagram.fwgc3-1.fna&_nc_gid=STZuaF4KrWIFYmsirOgnuw&_nc_ss=7a22e&oh=00_Af5EfQql-zhiZG2XRhElW8vMr-eL-PRy0SQQ3gortK3DoQ&oe=6A1760FC"
+                    alt="Project Seva" style="display: block;">
+                <div class="project-content">
+                    <h3>Project SEVA</h3>
+                    <p><strong>Impact:</strong> 50,000+ meals and clothing essentials distributed.</p>
+                    <p>Fighting hunger and poverty by providing daily necessities to underprivileged communities.</p>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <img src="	https://inamigosfoundation.org.in/public/storage/gallery/1690908369.jpg"
+                    style="display: block;" alt="Health and Hygiene">
+                <div class="project-content">
+                    <h3>Project PRAKRITI</h3>
+                    <p><strong>Impact:</strong> 20,000+ saplings planted.</p>
+                    <p>Driving environmental conservation and sustainability through massive tree-planting drives and
+                        eco-friendly agricultural practices.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://instagram.fwgc3-1.fna.fbcdn.net/v/t51.82787-15/623553137_18133693024497548_7583344013312521041_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&ig_cache_key=MjM4NzI3NzQ3MDAyMzI4MTE0Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=SgJi9OqopPMQ7kNvwEo-CYU&_nc_oc=AdpH6EH2sfC8VEdELfHi2XzUG-WjTBvkypZkTuktDqX8aCoTYD_VqEi242BsZqK3IKettJNqtz5hn6y9S5Mdfn7g&_nc_ad=z-m&_nc_cid=2034&_nc_zt=23&_nc_ht=instagram.fwgc3-1.fna&_nc_gid=STZuaF4KrWIFYmsirOgnuw&_nc_ss=7a22e&oh=00_Af54T4cFbnxmYHLDWro8DdxykNo6lebIUFLcfHq3YQKICQ&oe=6A174EC8"
+                    alt="Health and Hygiene">
+                <div class="project-content">
+                    <h3>Project JEEV</h3>
+                    <p><strong>Impact:</strong> 50+ stray animals fed daily.</p>
+                    <p>Championing animal welfare by rescuing, feeding, and caring for stray animals through our
+                        dedicated volunteer network.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://instagram.fwgc3-1.fna.fbcdn.net/v/t51.82787-15/622456927_18035609618776250_6709009593961694396_n.webp?_nc_cat=107&ig_cache_key=MzgxODU5NjE5MjgzNDYzMDM3MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=u3W8ahPNGO0Q7kNvwHi0SMY&_nc_oc=AdorTxUwu9QftxW7lrRVOB-Qwu2Ak_h8vDIIwlm_qN3RPy1v6oJr_h4-6uUKkmegT-3Gh3O6wG72xkIj43cB_xHQ&_nc_ad=z-m&_nc_cid=2034&_nc_zt=23&_nc_ht=instagram.fwgc3-1.fna&_nc_gid=st5zLEUNOaaf_HKJou7vug&_nc_ss=7a22e&oh=00_Af7EzBSdaez-_cN6HX4cJdl6Z0BJ_hrBrGjtyI_vaVazlw&oe=6A178A8B"
+                    alt="Udaan and Vikas">
+                <div class="project-content">
+                    <h3>Project UDAAN</h3>
+                    <p><strong>Impact:</strong> Financial independence and health awareness for women.</p>
+                    <p>Empowering women by partnering with rural self-help groups to promote financial independence,
+                        skill-building, and menstrual hygiene.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="pROJECT_vikas.png" alt="vikas">
+                <div class="project-content">
+                    <h3>Project VIKAS</h3>
+                <p><strong>Impact:</strong> 30,000+ interns upskilled in 4 years.</p>
+                <p>Boosting youth employability by providing internships and training in data operations, finance, content writing, digital marketing, and more.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Social Impact Section -->
+        <section class="impact-section">
+            <div class="impact-stats">
+                <div class="stat">
+                    <h3>500000+</h3>
+                    <p>Smiles Delivered</p>
+                </div>
+                <div class="stat">
+                    <h3>28</h3>
+                    <p>States</p>
+                </div>
+                <div class="stat">
+                    <h3>20,000+</h3>
+                    <p>Trees Planted</p>
+                </div>
+                <div class="stat">
+                    <h3>200+</h3>
+                    <p>Active Volunteers</p>
+                </div>
+                <div class="stat">
+                    <h3>30000+</h3>
+                    <p>Interns</p>
+                </div>
+            </div>
+            <div class="transparency">
+                <p><strong>Committed to Transparency</strong></p>
+
+                <p>As a trusted organization, we hold 80G & 12A certifications (providing tax-exempt benefits for
+                    donors)
+                    and are CSR-1 registered for corporate partnerships. We are also proud to be recognized by NITI
+                    Aayog
+                    and hold the prestigious ISO 9001:2015 certification, guaranteeing the highest quality standards in
+                    all
+                    our social welfare operations.</p>
+            </div>
+
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="cta-section">
+            <h2>Be the Change You Wish to See!</h2>
+            
+            <p>At the InAmigos Foundation, transparent operations and strong partnerships allow us to create real, measurable change. By sharing our journey online, we aim
+                to inspire individuals and organizations to join our mission for a better tomorrow.</p>
+                <p> </p>
+                <p>Together, we can create a more inclusive, compassionate, and empowered society. Every
+                    contribution—whether it
+                    is your time as a volunteer or a donation to our campaigns—goes directly toward essential causes. Stand
+                    with
+                    us and help create a better tomorrow!</p>
+            <br>
+            <a href="#" class="btn">Join Us / Volunteer</a>
+            <a href="#" class="btn">Support Our Cause</a>
+            <a href="#" class="btn">Donate Us</a>
+        </section>
+
+        <section>
+            <h2>Contact Us</h2>
+            <div class="contact-form">
+                <p><strong>📍 Headquarters:</strong> Chhattisgarh, India</p>
+                <p><strong>📧 Email:</strong> contact@inamigosfoundation.org</p>
+                <p>Have a question or want to collaborate? Send us a message!</p>
+
+                <form>
+                    <label for="name">Your Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+                    <label for="email">Your Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                    <label for="message">Your Message:</label>
+                    <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
+
+                    <button type="submit" class="button">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="social-section">
+            <h2>Follow Us</h2>
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">Pintrest</a>
+                <a href="#">Twitter</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 InAmigos Foundation. Designed for Awareness Task.</p>
+        <p>Follow us on social media using <strong>#InAmigos</strong></p>
+    </footer>
+
+</body>
+
+</html>
